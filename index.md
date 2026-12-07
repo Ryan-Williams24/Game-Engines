@@ -25,3 +25,5 @@ Unzip the project, import `project.godot` in Godot 4.3 or newer, and press **F5*
 ## [Babylon.js Projects](BabylonJSProjects/)
 
 [Play ArenaRoids in your browser](BabylonJSProjects/ArenaRoids/arenaRoids01.html).
+
+[Play ArenaRoids: Orbital Siege, the standalone remaster](BabylonJSProjects/OrbitalSiege/).

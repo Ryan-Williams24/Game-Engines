@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111d">
+  <title>ArenaRoids: Orbital Siege</title>
+  <link rel="stylesheet" href="siege.css">
+  <script defer src="flight.js"></script>
+  <script defer src="renderer.js"></script>
+  <script defer src="siege.js"></script>
+</head>
+<body>
+  <canvas id="arena" tabindex="-1" aria-label="First-person asteroid field"></canvas>
+  <div class="monitor" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="wordmark"><span class="orbit-mark" aria-hidden="true"></span> ARENAROIDS</div>
+    <div class="top-actions">
+      <button id="mute" class="utility" aria-pressed="false">Sound on</button>
+      <button id="pause" class="utility" hidden>Pause <kbd>Esc</kbd></button>
+      <a id="classic" class="utility" href="../ArenaRoids/arenaRoids01.html">Original game <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="menu" class="screen briefing" aria-labelledby="title">
+    <div class="briefing-copy">
+      <p id="eyebrow" class="eyebrow"><span></span> STATION DEFENSE</p>
+      <h1 id="title" tabindex="-1">ORBITAL<span> SIEGE</span></h1>
+      <p id="description">Hold the line from a fixed orbital turret. Break incoming asteroids and upgrade your rig between waves.</p>
+      <div id="launch" class="launch">
+        <button id="campaign" class="primary">Launch campaign <span aria-hidden="true">→</span></button>
+        <button id="endless" class="secondary">Endless mode</button>
+      </div>
+      <p id="records" class="records"></p>
+      <div id="controls" class="controls">
+        <span><kbd>Drag</kbd> / <kbd>WASD</kbd> Aim</span>
+        <span><kbd>Click</kbd> / <kbd>Space</kbd> Fire</span>
+        <span><kbd>Q</kbd> Switch</span>
+        <span><kbd>E</kbd> Pulse</span>
+      </div>
+    </div>
+    <aside id="mission" class="mission" aria-label="Game modes">
+      <div class="instrument-title"><i></i> MISSION PROFILE</div>
+      <div><span>Campaign</span><strong>5 WAVES · BOSS FINALE</strong></div>
+      <div><span>Endless</span><strong>PERSONAL BEST</strong></div>
+    </aside>
+  </main>
+
+  <section id="hud" class="hud" aria-label="Flight instruments" hidden>
+    <div class="flight-data">
+      <div class="telemetry"><span id="wave-label">WAVE</span><b id="wave">01</b></div>
+      <div class="telemetry"><span>CONTACTS</span><b id="contacts">00</b></div>
+      <div class="telemetry"><span>SCORE</span><b id="score">00000</b></div>
+      <div class="telemetry combo"><span>CHAIN</span><b id="chain">×1</b></div>
+    </div>
+    <div id="banner" class="banner" aria-live="polite"></div>
+    <div id="reticle" class="reticle" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div>
+    <div id="threat" class="threat" hidden aria-hidden="true">▲</div>
+    <div id="flash" class="hit-flash" aria-hidden="true"></div>
+    <div class="cockpit">
+      <section class="systems" aria-label="Station integrity">
+        <div class="instrument-title"><i></i> STATION INTEGRITY</div>
+        <div class="meter-row"><span>SHIELD</span><meter id="shield" min="0" max="3" value="3">3</meter><b id="shield-count">3 / 3</b></div>
+        <div class="meter-row"><span>HULL</span><meter id="hull" min="0" max="4" value="4">4</meter><b id="hull-count">4 / 4</b></div>
+      </section>
+      <section class="weapons" aria-label="Weapons">
+        <button id="switch" class="instrument-button"><kbd>Q</kbd><span><small>WEAPON</small><b id="weapon">ION REPEATER</b></span></button>
+        <button id="pulse" class="instrument-button"><kbd>E</kbd><span><small>EMERGENCY PULSE</small><b id="pulse-status">READY</b></span></button>
+        <button id="fire" class="instrument-button touch-fire" hidden>FIRE</button>
+      </section>
+      <section class="scanner" aria-label="360-degree threat radar">
+        <div class="instrument-title"><i></i> RADAR</div>
+        <canvas id="radar" width="252" height="252" aria-label="Cyan contacts are drifting. Orange contacts are approaching."></canvas>
+      </section>
+    </div>
+  </section>
+
+  <section id="dialog" class="screen modal" role="dialog" aria-modal="true" aria-labelledby="dialog-title" hidden>
+    <div class="dialog-panel">
+      <p id="dialog-label" class="eyebrow"><span></span><b></b></p>
+      <h2 id="dialog-title" tabindex="-1"></h2>
+      <p id="dialog-copy"></p>
+      <div id="choices" class="choices"></div>
+      <div id="dialog-actions" class="dialog-actions"></div>
+    </div>
+  </section>
+
+  <noscript><p class="no-script">Enable JavaScript to play ArenaRoids: Orbital Siege.</p></noscript>
+</body>
+</html>
